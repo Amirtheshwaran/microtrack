@@ -1,0 +1,50 @@
+{
+  "name": "microtrack",
+  "version": "0.1.0",
+  "description": "Micro Center price protection tracker - desktop app",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-static.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "npm run build --silent && node scripts/check.js",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win portable",
+    "check:playwright": "npm run build --silent && node dist/cli/check-price.js"
+  },
+  "build": {
+    "appId": "com.microtrack.app",
+    "productName": "MicroTrack",
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/playwright-core/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "MicroTrack.exe"
+    }
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "playwright-core": "^1.65.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "~5.9",
+    "vitest": "^5.1.0"
+  }
+}

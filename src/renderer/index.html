@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MicroTrack</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div>
+          <h1>MicroTrack</h1>
+          <p id="run-status" class="muted">Loading…</p>
+        </div>
+        <button id="check-now" type="button" class="secondary">Check prices now</button>
+      </header>
+
+      <p id="banner" class="banner" hidden role="status"></p>
+
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Add a purchase</h2>
+        <p class="muted">Enter everything from one receipt. Prices are checked daily for 14 days after the purchase date.</p>
+
+        <form id="add-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="store">Store</label>
+              <select id="store" required></select>
+            </div>
+            <div class="field">
+              <label for="purchase-date">Purchase date</label>
+              <input id="purchase-date" type="date" required />
+            </div>
+          </div>
+
+          <div class="rows-head" aria-hidden="true">
+            <span>Product link</span>
+            <span>Price paid</span>
+            <span></span>
+          </div>
+          <div id="rows"></div>
+
+          <p id="form-error" class="form-error" hidden role="alert"></p>
+
+          <div class="actions">
+            <button id="add-row" type="button" class="secondary">Add another product</button>
+            <button id="submit" type="submit">Start tracking</button>
+          </div>
+          <p class="muted small">Tip: paste several links at once into a link box and each gets its own row.</p>
+        </form>
+      </section>
+
+      <section aria-labelledby="items-title">
+        <h2 id="items-title">Tracked items</h2>
+        <p id="empty" class="muted" hidden>Nothing tracked yet. Add a purchase above to start.</p>
+        <div id="items" class="items"></div>
+      </section>
+      <section class="panel settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Alerts and background</h2>
+        <p class="muted">Choose how MicroTrack tells you about a price drop. Alerts are only sent while the app is running.</p>
+
+        <form id="settings-form" novalidate>
+          <label class="check"><input id="set-desktop" type="checkbox" /> <span>Show a Windows notification</span></label>
+
+          <fieldset>
+            <legend>Discord</legend>
+            <label for="set-discord">Webhook link <span id="discord-state" class="state"></span></label>
+            <div class="secret-row">
+              <input id="set-discord" type="password" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/…" />
+              <button id="clear-discord" type="button" class="secondary" hidden>Remove</button>
+            </div>
+            <p class="muted small">In Discord: channel settings → Integrations → Webhooks → New Webhook → Copy Webhook URL.</p>
+            <p id="err-discordWebhook" class="field-error" hidden></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Email</legend>
+            <label for="set-email-to">Send alerts to</label>
+            <input id="set-email-to" type="email" autocomplete="off" spellcheck="false" placeholder="you@example.com" />
+            <p id="err-emailTo" class="field-error" hidden></p>
+
+            <label for="set-resend">Resend API key <span id="email-state" class="state"></span></label>
+            <div class="secret-row">
+              <input id="set-resend" type="password" autocomplete="off" spellcheck="false" placeholder="re_…" />
+              <button id="clear-resend" type="button" class="secondary" hidden>Remove</button>
+            </div>
+            <p class="muted small">Email is sent through Resend (resend.com), which has a free plan. Create an API key there and paste it here. With the default sender, Resend only delivers to the address you signed up with.</p>
+            <p id="err-resendKey" class="field-error" hidden></p>
+
+            <label for="set-email-from">Sender address (optional)</label>
+            <input id="set-email-from" type="text" autocomplete="off" spellcheck="false" placeholder="Only if you verified your own domain in Resend" />
+            <p id="err-emailFrom" class="field-error" hidden></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Background</legend>
+            <label class="check"><input id="set-tray" type="checkbox" /> <span>Keep running in the tray when I close the window</span></label>
+            <label class="check"><input id="set-login" type="checkbox" /> <span>Start MicroTrack when I sign in to Windows</span></label>
+            <p id="login-note" class="muted small" hidden>Starting at sign-in is available in the built MicroTrack.exe, not when running from source.</p>
+          </fieldset>
+
+          <p id="secrets-note" class="form-error" hidden>Windows cannot encrypt secrets on this computer right now, so a webhook or API key cannot be saved.</p>
+          <p id="alert-error" class="form-error" hidden></p>
+
+          <div class="actions">
+            <button id="test-alert" type="button" class="secondary">Send a test alert</button>
+            <button id="save-settings" type="submit">Save settings</button>
+          </div>
+          <p id="settings-result" class="muted small" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>
