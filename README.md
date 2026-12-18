@@ -6,7 +6,7 @@ You add a purchase, the app checks each item's price daily for 14 days, and it a
 
 ## Build the .exe
 
-You need [Node.js](https://nodejs.org) 22 or newer and Windows 10/11.
+You need [Node.js](https://nodejs.org) 22.13+ (for unflagged built-in `node:sqlite`) and Windows 10/11.
 
 ```bash
 npm install
@@ -61,7 +61,7 @@ The webhook link and API key are encrypted with your Windows account before bein
 - A drop is flagged when the store price is below what you paid. If the price goes back up, the flag clears, because a refund is claimed against the price on the day you ask.
 - Only a successfully read price counts. A blocked or failed check never changes an item's price or status.
 
-Your items are stored in a local SQLite database in the app's data folder (`%APPDATA%MicroTrackmicrotrack.db`).
+Your items are stored in a local SQLite database in the app's data folder (`%APPDATA%\MicroTrack\microtrack.db`).
 
 ### Check a single price from a terminal
 
@@ -152,6 +152,14 @@ npm run typecheck
 Set `MICROTRACK_DATA_DIR` to a folder to run the app against a separate database and browser session, so testing never touches your real tracked items.
 
 Set `MICROTRACK_SAVE_HTML` to a folder to keep a copy of each page that is checked, which helps when the site's layout changes.
+
+## Limitations and disclaimer
+
+- **Unofficial tool:** MicroTrack is not affiliated with or endorsed by Micro Center.
+- **Site changes and terms:** Parsing depends on Micro Center's current HTML/analytics markup (`<span id="pricing">` plus page metadata) and may break if the site changes layout. Review the retailer's Terms of Service before automating price checks.
+- **Return-window rules:** Tracking uses a fixed 14-day window (`PROTECTION_DAYS = 14` in `src/tracker/rules.ts`). Verify Micro Center's current price-protection and return window for each product category before submitting a claim.
+- **Windows and Node requirements:** Built for Windows 10/11 (`safeStorage` uses DPAPI). `node:sqlite` requires Node.js 22.13+ without experimental flags.
+- **Playwright loader status:** `playwright-core` is bundled as an optional comparison loader, though the desktop app uses `ElectronPageLoader` because Playwright sessions currently trigger `BOT_BLOCKED`.
 
 ## Store numbers
 
