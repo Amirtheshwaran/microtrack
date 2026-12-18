@@ -2,7 +2,7 @@
 /**
  * Proof-of-concept command line check.
  *
- *   npm run check -- <product-url> <store-id> [more-urls...] [--headless] [--json] [--verify-wait <seconds>]
+ *   npm run check:playwright -- <product-url> <store-id> [more-urls...] [--headless] [--json] [--verify-wait <seconds>]
  */
 import { MicroCenterScraper, storeLabel, type ScrapeResult } from '../scraper';
 

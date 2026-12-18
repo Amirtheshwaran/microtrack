@@ -4,6 +4,9 @@
   "description": "Micro Center price protection tracker - desktop app",
   "private": true,
   "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "main": "dist/main/main.js",
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/copy-static.js",
